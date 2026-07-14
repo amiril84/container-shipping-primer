@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping Container Business Systems: Executive Guide</title>
+<style>
+:root{
+  --navy:#10233f; --blue:#1e5aa8; --sky:#eaf3ff; --teal:#087f8c;
+  --green:#197a52; --amber:#b56b00; --red:#a53a3a; --ink:#172033;
+  --muted:#5e6b7d; --line:#d9e1ea; --paper:#ffffff; --bg:#f4f7fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+.container{max-width:1180px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,var(--navy),#174b78);color:white;padding:56px 0}
+.hero h1{font-size:42px;line-height:1.08;margin:0 0 12px}
+.hero p{max-width:850px;font-size:19px;color:#dce9f7}
+.badge{display:inline-block;background:#d9ecff;color:#123b64;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px;margin:3px}
+nav{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav .container{padding-top:10px;padding-bottom:10px;display:flex;gap:14px;overflow:auto}
+nav a{white-space:nowrap;color:var(--blue);text-decoration:none;font-size:13px;font-weight:700}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;margin:22px 0;box-shadow:0 3px 12px rgba(18,47,79,.05)}
+h2{font-size:30px;color:var(--navy);margin:0 0 14px}
+h3{font-size:21px;color:var(--blue);margin-top:24px}
+h4{font-size:16px;margin-bottom:7px;color:var(--navy)}
+p{margin:8px 0 13px}
+.lead{font-size:18px;color:#34465e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px;background:#fff}
+.card h3,.card h4{margin-top:0}
+.note{border-left:5px solid var(--blue);background:var(--sky);padding:15px;border-radius:8px}
+.confirmed{border-left-color:var(--green);background:#eaf8f1}
+.validate{border-left-color:var(--amber);background:#fff6e6}
+.risk{border-left-color:var(--red);background:#fff0f0}
+.flow{display:flex;align-items:stretch;gap:8px;overflow:auto;padding:12px 0}
+.step{min-width:145px;background:var(--sky);border:1px solid #bdd4ee;padding:14px;border-radius:10px;text-align:center;font-weight:700}
+.arrow{align-self:center;font-size:25px;color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:10px}
+td{border:1px solid var(--line);padding:9px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+ul{padding-left:20px}
+.kpi{font-size:28px;font-weight:800;color:var(--blue)}
+.small{font-size:12px;color:var(--muted)}
+.arch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.arch .box{padding:14px;border-radius:10px;border:1px solid #c9d6e5;background:#f7fbff;text-align:center;font-weight:700}
+.arch .wide{grid-column:1/-1;background:#eaf3ff}
+.timeline{border-left:4px solid var(--blue);margin-left:12px;padding-left:20px}
+.timeline .event{position:relative;margin:0 0 18px}
+.timeline .event:before{content:"";position:absolute;left:-29px;top:5px;width:14px;height:14px;background:var(--blue);border-radius:50%}
+.mock{background:#0f2139;color:#eef6ff;border-radius:12px;padding:18px}
+.mock .grid3 .card{background:#173451;border-color:#315b7e;color:white}
+.mock .kpi{color:#79c3ff}
+.source{font-size:13px;color:var(--muted)}
+code{background:#eef2f6;padding:2px 5px;border-radius:4px}
+@media(max-width:800px){.grid,.grid3,.arch{grid-template-columns:1fr}.hero h1{font-size:32px}.arch .wide{grid-column:auto}.container{padding:14px}}
+@media print{nav{display:none}body{background:white}section{box-shadow:none;break-inside:avoid}.container{max-width:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="container">
+<span class="badge">BEGINNER FRIENDLY</span><span class="badge">EXECUTIVE PREPARATION</span><span class="badge">SYSTEM DESIGN</span>
+<h1>Shipping Container Business Systems: Executive Guide</h1>
+<p>A practical primer for technology consultants preparing to discuss a container-shipping application with PT Samudera Indonesia’s executive and CIO teams.</p>
+<p class="small" style="color:#c9d9ea">Purpose: understand the business language, recognize the most important workflows and controls, and ask credible discovery questions before proposing a solution.</p>
+</div>
+</header>
+
+<nav><div class="container">
+<a href="#mental-model">Mental model</a><a href="#slot">Slot management</a><a href="#tracking">Tracking</a>
+<a href="#soc">SOC</a><a href="#coc">COC</a><a href="#rates">Rates</a><a href="#currency">Currency</a>
+<a href="#contracts">Contracts</a><a href="#journey">Complete example</a><a href="#architecture">Modules</a>
+<a href="#dashboards">KPIs</a><a href="#glossary">Terms</a><a href="#discovery">CIO questions</a>
+</div></nav>
+
+<main class="container">
+
+<section id="mental-model">
+<h2>1. The Business in One Picture</h2>
+<p class="lead">A container-shipping system coordinates three things at the same time: <b>space on a vessel</b>, <b>physical containers</b>, and <b>commercial money flows</b>.</p>
+<div class="flow">
+<div class="step">Publish sailing schedule</div><div class="arrow">→</div>
+<div class="step">Receive booking</div><div class="arrow">→</div>
+<div class="step">Allocate vessel slot</div><div class="arrow">→</div>
+<div class="step">Assign / accept container</div><div class="arrow">→</div>
+<div class="step">Move and track cargo</div><div class="arrow">→</div>
+<div class="step">Calculate charges</div><div class="arrow">→</div>
+<div class="step">Invoice and collect</div><div class="arrow">→</div>
+<div class="step">Return / reposition equipment</div>
+</div>
+<div class="grid">
+<div class="note confirmed"><b>Confirmed industry concept.</b> Industry standards distinguish planned, estimated and actual schedule or event information. Standardized booking and track-and-trace data reduce manual re-entry and make information easier to exchange between carriers, terminals and customers.</div>
+<div class="note validate"><b>Validate with Samudera.</b> “Slot management” can mean capacity managed on Samudera-operated vessels, purchased slots on partner vessels, sold slots to partners, or all three. This changes the data model and financial settlement design.</div>
+</div>
+</section>
+
+<section id="slot">
+<h2>2. Slot Management</h2>
+<p><b>Plain-English definition:</b> Slot management controls how much cargo capacity is available on a sailing, who may use it, how bookings consume it, and what happens when demand or vessel capacity changes.</p>
+
+<div class="grid3">
+<div class="card"><h4>Why it matters</h4><p>An empty slot earns nothing. An oversold sailing causes rollovers, customer dissatisfaction and operational rework. Good allocation protects revenue while respecting weight, equipment and port constraints.</p></div>
+<div class="card"><h4>Main users</h4><p>Trade managers, network planners, vessel operators, booking teams, sales, customer service, partner carriers, terminal operations and finance.</p></div>
+<div class="card"><h4>Core unit</h4><p>Capacity may be expressed in TEU, container units, weight, reefer plugs, dangerous-goods limits, oversized slots or partner-allocation units.</p></div>
+</div>
+
+<h3>End-to-end workflow</h3>
+<div class="flow">
+<div class="step">Create service, voyage and port rotation</div><div class="arrow">→</div>
+<div class="step">Load vessel capacity</div><div class="arrow">→</div>
+<div class="step">Reserve operational buffer</div><div class="arrow">→</div>
+<div class="step">Allocate by trade, office, customer or partner</div><div class="arrow">→</div>
+<div class="step">Accept / reject / waitlist bookings</div><div class="arrow">→</div>
+<div class="step">Monitor utilization and forecast show-up</div><div class="arrow">→</div>
+<div class="step">Reallocate, roll or close sailing</div>
+</div>
+
+<h3>Key data captured</h3>
+<table><tr><th>Category</th><th>Typical data</th></tr>
+<tr><td>Sailing</td><td>Service, vessel, voyage, port call, ETD/ETA, cut-off dates, status</td></tr>
+<tr><td>Capacity</td><td>Nominal TEU, usable TEU, weight limit, reefer plugs, dangerous-goods capacity, out-of-gauge constraints</td></tr>
+<tr><td>Allocation</td><td>Owner of allocation, quantity, period, origin-destination pair, commitment type, priority</td></tr>
+<tr><td>Consumption</td><td>Booked, confirmed, released, cancelled, no-show, loaded, rolled and remaining capacity</td></tr>
+<tr><td>Partner settlement</td><td>Purchased/sold slot quantity, agreed rate, minimum commitment, overuse/underuse rule</td></tr></table>
+
+<h3>Common rules and exceptions</h3>
+<ul>
+<li>A 40-foot container normally consumes 2 TEU, while a 20-foot container consumes 1 TEU; actual operational slot impact may differ for special equipment.</li>
+<li>Capacity must be checked across every voyage leg, not only origin and destination.</li>
+<li>Reefer bookings require both space and an available electrical plug.</li>
+<li>Dangerous goods may require approval and segregation; a booking can be commercially acceptable but operationally rejected.</li>
+<li>Bookings may exceed nominal allocation when expected cancellation/no-show behavior is modeled, but this requires governed overbooking limits.</li>
+<li>Port omission, blank sailing, vessel substitution or reduced intake may force reallocation and rollover.</li>
+</ul>
+
+<div class="card">
+<h4>Real-world example</h4>
+<p>A Jakarta–Singapore sailing has 500 usable TEU. Operations reserves 40 TEU for stability and late operational needs. Sales receives 350 TEU, key accounts 60 TEU and a partner carrier 50 TEU. When bookings reach 470 TEU, the system warns that only 30 usable TEU remain and that the Singapore–Port Klang leg is already nearly full. A new 40-foot booking may fit Jakarta–Singapore but not Jakarta–Port Klang.</p>
+</div>
+
+<h3>Application problems to solve</h3>
+<p>Spreadsheet allocations, inconsistent capacity figures, hidden overbooking, delayed reaction to schedule changes, no visibility into partner commitments, weak forecast of actual loaded volume, and inability to explain why a booking was rejected or rolled.</p>
+<p><b>Important integrations:</b> vessel schedule, booking portal/EDI/API, terminal operating system, stowage or vessel-planning system, partner-carrier interfaces, dangerous-goods validation, CRM and finance.</p>
+</section>
+
+<section id="tracking">
+<h2>3. Container Tracking</h2>
+<p><b>Plain-English definition:</b> Container tracking records where a container is, what happened to it, when it happened, and what is expected to happen next.</p>
+<div class="grid">
+<div class="card"><h4>Why it matters</h4><p>Customers want reliable ETA and exception alerts. Operations need to locate equipment, avoid missed connections and control detention. Finance needs trustworthy timestamps for charge calculation.</p></div>
+<div class="card"><h4>Main users</h4><p>Customer service, operations control, equipment control, shippers, consignees, freight forwarders, terminals, depots, trucking partners, customs and finance.</p></div>
+</div>
+
+<h3>Typical event timeline</h3>
+<div class="timeline">
+<div class="event"><b>Booking confirmed</b><br><span class="small">Shipment exists; container may not yet be assigned.</span></div>
+<div class="event"><b>Empty container released / picked up</b><br><span class="small">For COC export, an empty unit leaves the depot.</span></div>
+<div class="event"><b>Stuffed and gate-in</b><br><span class="small">Loaded container enters export terminal before cut-off.</span></div>
+<div class="event"><b>Loaded on vessel / departed</b></div>
+<div class="event"><b>Transshipment discharge and reload</b><br><span class="small">Only when the route uses an intermediate hub.</span></div>
+<div class="event"><b>Discharged at destination / available</b></div>
+<div class="event"><b>Gate-out full</b><br><span class="small">Consignee or trucker collects the loaded container.</span></div>
+<div class="event"><b>Empty returned</b><br><span class="small">Critical for COC detention control and equipment availability.</span></div>
+</div>
+
+<h3>Key data and rules</h3>
+<table><tr><th>Data</th><th>Examples</th><th>Control</th></tr>
+<tr><td>Identifiers</td><td>Container number, booking, bill of lading, shipment, seal, vessel/voyage</td><td>Validate ISO-style container number/check digit where applicable</td></tr>
+<tr><td>Event</td><td>Gate-in, load, depart, discharge, gate-out, empty return</td><td>Store event type, event time, received time and source</td></tr>
+<tr><td>Location</td><td>Port, terminal, depot, inland facility, GPS coordinate</td><td>Use controlled location codes and time zones</td></tr>
+<tr><td>Status</td><td>Planned, estimated, actual; active, cancelled or corrected</td><td>Do not overwrite history; preserve revisions and provenance</td></tr>
+<tr><td>Condition</td><td>Empty/full, damage, temperature, door, shock</td><td>IoT readings need thresholds and device-health handling</td></tr></table>
+
+<div class="note confirmed"><b>Confirmed industry concept.</b> DCSA Track &amp; Trace organizes visibility across pre-shipment, pre-ocean, ocean, post-ocean and post-shipment phases and uses standardized events and APIs for cross-party exchange.</div>
+
+<h3>Common exceptions</h3>
+<p>Missing or duplicate events, late data from terminals, conflicting timestamps, wrong container mapped to a booking, transshipment missed, customs hold, damaged container, reefer-temperature excursion, truck no-show, port congestion, or a container returned to a different depot.</p>
+<p><b>Important integrations:</b> terminals, depots, trucking/TMS, AIS or vessel-position source, customs/port community system, IoT platform, customer portal, notification service, billing and data warehouse.</p>
+</section>
+
+<section id="soc">
+<h2>4. SOC — Shipper-Owned Container</h2>
+<p><b>Plain-English definition:</b> The cargo customer or another non-carrier party supplies the container. The carrier mainly sells transportation space and accepts the equipment subject to operational and safety requirements.</p>
+<div class="grid">
+<div class="card"><h4>Why it matters</h4><p>The carrier avoids supplying an empty unit and usually avoids responsibility for recovering its own box after delivery. However, it must ensure the SOC is acceptable for sea transport and terminal handling.</p></div>
+<div class="card"><h4>Main users</h4><p>Shipper, freight forwarder/NVOCC, booking team, equipment or technical team, dangerous-goods team, terminal, operations, documentation and claims.</p></div>
+</div>
+
+<h3>SOC workflow</h3>
+<div class="flow">
+<div class="step">Customer declares SOC</div><div class="arrow">→</div>
+<div class="step">Carrier validates type, size and condition documents</div><div class="arrow">→</div>
+<div class="step">Booking and slot approved</div><div class="arrow">→</div>
+<div class="step">Customer stuffs and gates in unit</div><div class="arrow">→</div>
+<div class="step">Carrier transports it</div><div class="arrow">→</div>
+<div class="step">Consignee collects container</div><div class="arrow">→</div>
+<div class="step">Carrier shipment closes without carrier-empty return</div>
+</div>
+
+<h3>Key data and controls</h3>
+<ul>
+<li>Ownership indicator: SOC; owner/customer; container number; size/type; tare and maximum gross mass.</li>
+<li>Safety/condition evidence, inspection status and relevant certification validity.</li>
+<li>Acceptance by vessel, terminal, destination country and connecting carrier.</li>
+<li>Liability terms, damage responsibility and special-equipment requirements.</li>
+<li>Freight price may exclude carrier-equipment-related charges but still include terminal, documentation and other service charges.</li>
+</ul>
+<div class="note validate"><b>Validate with Samudera.</b> Which SOC documents are mandatory, who performs technical acceptance, whether SOC equipment is stored in the equipment master, and whether any SOC administration or inspection fee applies.</div>
+</section>
+
+<section id="coc">
+<h2>5. COC — Carrier-Owned Container</h2>
+<p><b>Plain-English definition:</b> The carrier supplies the container and remains responsible for managing the asset before, during and after the cargo movement.</p>
+<div class="grid">
+<div class="card"><h4>Why it matters</h4><p>A container is both a transport unit and a valuable reusable asset. The carrier must keep enough empty equipment in the right locations, minimize idle days, recover units promptly and manage repair cost.</p></div>
+<div class="card"><h4>Main users</h4><p>Equipment control, depot operations, booking, customer service, trucking, maintenance and repair, claims, finance, procurement and asset management.</p></div>
+</div>
+
+<h3>COC workflow</h3>
+<div class="flow">
+<div class="step">Forecast equipment need</div><div class="arrow">→</div>
+<div class="step">Release empty from depot</div><div class="arrow">→</div>
+<div class="step">Pick up, stuff and gate in</div><div class="arrow">→</div>
+<div class="step">Transport full container</div><div class="arrow">→</div>
+<div class="step">Destination gate-out</div><div class="arrow">→</div>
+<div class="step">Empty return</div><div class="arrow">→</div>
+<div class="step">Inspect, repair, clean or reposition</div><div class="arrow">→</div>
+<div class="step">Available for next booking</div>
+</div>
+
+<h3>Common rules and exceptions</h3>
+<ul>
+<li>Container assignment must match requested size/type, commodity compatibility and condition.</li>
+<li>Free-time clock and detention rules depend on contract, location, movement and event timestamps.</li>
+<li>Return depot may change based on inventory balancing.</li>
+<li>Damage inspection can create customer liability, repair approval and claims workflows.</li>
+<li>Empty repositioning may be required from surplus to deficit locations.</li>
+<li>A unit can be unavailable because it is on hire, under repair, customs-held, lost, damaged or reserved.</li>
+</ul>
+<p><b>Important integrations:</b> depot systems, container asset master, maintenance and repair, trucking, IoT, lease-management system, terminal events, billing and accounting.</p>
+</section>
+
+<section>
+<h2>6. SOC versus COC — Executive Comparison</h2>
+<table>
+<tr><th>Dimension</th><th>SOC</th><th>COC</th></tr>
+<tr><td>Who supplies the box?</td><td>Shipper or another non-carrier party</td><td>Carrier</td></tr>
+<tr><td>Carrier’s main responsibility</td><td>Accept suitable equipment and transport it</td><td>Supply, track, recover, maintain and reposition the asset</td></tr>
+<tr><td>Empty pickup before export</td><td>Usually not from carrier stock</td><td>Carrier/depot releases an empty unit</td></tr>
+<tr><td>Empty return after import</td><td>Not normally a carrier-equipment return</td><td>Required to a nominated depot/location</td></tr>
+<tr><td>Detention exposure</td><td>Usually no carrier-box detention, but other charges can still apply</td><td>Potential detention when carrier equipment is retained beyond free time</td></tr>
+<tr><td>Equipment inventory impact</td><td>Low</td><td>High</td></tr>
+<tr><td>Acceptance concern</td><td>Condition, safety, certification and compatibility</td><td>Availability, allocation, condition, turnaround and asset cost</td></tr>
+<tr><td>System flag</td><td>Ownership = SOC</td><td>Ownership = COC plus asset lifecycle</td></tr>
+</table>
+</section>
+
+<section id="rates">
+<h2>7. Rate Management</h2>
+<p><b>Plain-English definition:</b> Rate management stores the prices, surcharges, conditions and validity rules used to quote and invoice a shipment.</p>
+<div class="grid3">
+<div class="card"><h4>Why it matters</h4><p>Pricing errors directly reduce margin or create disputes. Rates may vary by customer, route, equipment, commodity, date, service level and currency.</p></div>
+<div class="card"><h4>Main users</h4><p>Pricing, trade management, sales, revenue management, customer service, finance, audit and management.</p></div>
+<div class="card"><h4>Typical charge groups</h4><p>Ocean/base freight, origin charges, destination charges, terminal handling, documentation, fuel-related surcharge, peak/congestion surcharge, reefer or special-equipment charge, detention/demurrage and inland transport.</p></div>
+</div>
+
+<h3>Rate lifecycle</h3>
+<div class="flow">
+<div class="step">Define charge codes</div><div class="arrow">→</div>
+<div class="step">Create tariff or customer rate</div><div class="arrow">→</div>
+<div class="step">Set validity and conditions</div><div class="arrow">→</div>
+<div class="step">Approve and publish</div><div class="arrow">→</div>
+<div class="step">Quote / book</div><div class="arrow">→</div>
+<div class="step">Freeze applicable price snapshot</div><div class="arrow">→</div>
+<div class="step">Rate shipment from actual events</div><div class="arrow">→</div>
+<div class="step">Invoice, adjust or credit</div>
+</div>
+
+<h3>Key data</h3>
+<table><tr><th>Area</th><th>Examples</th></tr>
+<tr><td>Scope</td><td>Origin, destination, place of receipt/delivery, service, voyage, customer, commodity</td></tr>
+<tr><td>Equipment</td><td>20GP, 40GP, 40HC, reefer, flat rack, SOC/COC</td></tr>
+<tr><td>Charge formula</td><td>Per container, per TEU, per shipment, per bill, per day, weight band, percentage</td></tr>
+<tr><td>Commercial terms</td><td>Currency, amount, minimum, maximum, included/excluded charges, prepaid/collect</td></tr>
+<tr><td>Validity</td><td>Effective date, expiry date, booking-date vs sailing-date basis, blackout period</td></tr>
+<tr><td>Governance</td><td>Version, approval status, owner, reason, audit trail and superseded record</td></tr></table>
+
+<h3>Common business rules and exceptions</h3>
+<ul>
+<li>More specific rates should normally win over generic tariffs, using a defined precedence hierarchy.</li>
+<li>The system must prevent overlapping or contradictory rate versions unless explicitly allowed.</li>
+<li>Some charges are known at booking; others arise from actual events, such as extra storage or detention.</li>
+<li>A quotation can expire before the sailing date; the contract must state which date controls applicability.</li>
+<li>Manual override should require a reason, authorization level and margin impact.</li>
+<li>Taxes and withholding treatment may depend on legal entity, service and jurisdiction.</li>
+</ul>
+<div class="note risk"><b>Design warning.</b> Never calculate an invoice only from the current rate table. Store the commercial snapshot or traceable version applied to the booking so later rate changes do not rewrite history.</div>
+</section>
+
+<section id="currency">
+<h2>8. Multi-Currency Support</h2>
+<p><b>Plain-English definition:</b> The system can quote, contract, accrue, invoice, collect, pay and report amounts in different currencies while preserving the original amount and the exchange-rate logic used.</p>
+
+<h3>Four currencies that may coexist</h3>
+<table><tr><th>Currency role</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Rate currency</td><td>Currency stored on a charge</td><td>Ocean freight in USD</td></tr>
+<tr><td>Invoice currency</td><td>Currency billed to customer</td><td>Customer requests IDR invoice</td></tr>
+<tr><td>Cost currency</td><td>Currency paid to vendor/partner</td><td>Singapore terminal cost in SGD</td></tr>
+<tr><td>Ledger/reporting currency</td><td>Currency used by the legal entity or group reporting</td><td>IDR statutory ledger; USD management view</td></tr></table>
+
+<h3>Required controls</h3>
+<ul>
+<li>Exchange-rate source, rate type, effective date/time and direction.</li>
+<li>Explicit rule for booking-date, bill-of-lading date, departure date, invoice date or payment-date conversion.</li>
+<li>Rounding by currency and charge; no uncontrolled repeated conversions.</li>
+<li>Preserve original currency, converted currency, exchange rate and conversion timestamp.</li>
+<li>Realized and unrealized foreign-exchange differences handled by finance/ERP.</li>
+<li>Approval for manually entered or negotiated exchange rates.</li>
+</ul>
+
+<div class="card">
+<h4>Simple multi-currency example</h4>
+<p>A contract stores base freight at <b>USD 800 per 40-foot container</b>, origin handling at <b>IDR 2,500,000</b>, and destination handling at <b>SGD 320</b>. Assume, only for illustration, that the agreed invoice conversion rates are USD 1 = IDR 16,000 and SGD 1 = IDR 12,000.</p>
+<table><tr><th>Charge</th><th>Original</th><th>IDR equivalent</th></tr>
+<tr><td>Ocean freight</td><td>USD 800</td><td>IDR 12,800,000</td></tr>
+<tr><td>Origin handling</td><td>IDR 2,500,000</td><td>IDR 2,500,000</td></tr>
+<tr><td>Destination handling</td><td>SGD 320</td><td>IDR 3,840,000</td></tr>
+<tr><td><b>Total before tax</b></td><td>Three original currencies retained</td><td><b>IDR 19,140,000</b></td></tr></table>
+<p class="small">The exchange rates above are fictional training assumptions, not current market rates.</p>
+</div>
+</section>
+
+<section id="contracts">
+<h2>9. Contract-Based Pricing</h2>
+<p><b>Plain-English definition:</b> Instead of using only a public tariff or one-off spot quote, the system applies negotiated prices and service commitments agreed with a specific customer or partner for a defined period and scope.</p>
+
+<div class="grid">
+<div class="card"><h4>A contract may define</h4><p>Customer/legal entity, trade lane, ports, commodity, equipment, expected volume, minimum quantity commitment, service level, free time, included charges, currencies, credit terms, validity and amendment rules.</p></div>
+<div class="card"><h4>Why it matters</h4><p>Strategic customers expect consistent pricing, capacity protection and fast booking. The carrier needs to monitor whether committed volume and margin are actually achieved.</p></div>
+</div>
+
+<h3>Rate selection logic</h3>
+<div class="flow">
+<div class="step">Identify customer and payer</div><div class="arrow">→</div>
+<div class="step">Find active contracts</div><div class="arrow">→</div>
+<div class="step">Match lane, equipment, commodity and dates</div><div class="arrow">→</div>
+<div class="step">Apply priority and exclusions</div><div class="arrow">→</div>
+<div class="step">Add mandatory surcharges</div><div class="arrow">→</div>
+<div class="step">Check margin / approval</div><div class="arrow">→</div>
+<div class="step">Store pricing snapshot</div>
+</div>
+
+<h3>Common exceptions</h3>
+<p>Contract expired, committed allocation exhausted, requested equipment not covered, commodity excluded, shipment outside the agreed port pair, customer on credit hold, surcharge changed, volume tier not reached, duplicate contracts match, or requested free time requires approval.</p>
+
+<div class="note validate"><b>Validate with Samudera.</b> Contract hierarchy, treatment of affiliate customers, whether rates are controlled by booking date or sailing date, volume-tier calculation period, allocation linkage, surcharge pass-through, amendment approval and retroactive adjustment policy.</div>
+</section>
+
+<section id="journey">
+<h2>10. Complete Worked Example: Booking to Container Return</h2>
+<p class="lead">Illustrative scenario: PT Nusantara Foods exports one 40-foot dry container from Jakarta to Singapore using a Samudera-operated or arranged service.</p>
+
+<table><tr><th>Stage</th><th>Business action</th><th>System action and control</th></tr>
+<tr><td>1. Search schedule</td><td>Customer asks for a departure next week.</td><td>Show point-to-point route, cut-offs, planned ETD/ETA and service/voyage.</td></tr>
+<tr><td>2. Quote</td><td>Sales uses customer contract.</td><td>Match Jakarta–Singapore, 40GP, food commodity, validity dates and COC. Return itemized charges in USD/IDR/SGD.</td></tr>
+<tr><td>3. Booking request</td><td>Customer submits shipper, consignee, cargo, weight and equipment request.</td><td>Validate mandatory data, credit status, commodity restrictions and document completeness.</td></tr>
+<tr><td>4. Slot allocation</td><td>Booking requests 2 TEU.</td><td>Check every voyage leg, weight, customer allocation and operational buffer; reserve capacity.</td></tr>
+<tr><td>5. Equipment release</td><td>Customer needs a carrier-owned 40GP.</td><td>Select available depot, issue release reference and start empty-pickup process.</td></tr>
+<tr><td>6. Empty pickup</td><td>Trucker collects container COCU1234567.</td><td>Receive depot gate-out-empty event; assign container to booking; start relevant free-time clock.</td></tr>
+<tr><td>7. Stuffing and terminal gate-in</td><td>Container is loaded, sealed and weighed.</td><td>Capture seal, verified gross mass, gate-in time and terminal; check cut-off.</td></tr>
+<tr><td>8. Vessel loading</td><td>Terminal loads container.</td><td>Receive actual load and departure events; release unused provisional capacity.</td></tr>
+<tr><td>9. Ocean movement</td><td>Vessel travels to Singapore.</td><td>Update ETA; alert customer if delay exceeds threshold.</td></tr>
+<tr><td>10. Discharge and availability</td><td>Container is discharged.</td><td>Capture actual event and availability/customs status; notify consignee.</td></tr>
+<tr><td>11. Invoice</td><td>Finance bills the payer.</td><td>Use frozen contract version, actual charge-triggering events and agreed exchange-rate rule. Send to ERP/e-invoice.</td></tr>
+<tr><td>12. Full gate-out</td><td>Consignee collects cargo.</td><td>Start or continue import detention clock according to contract.</td></tr>
+<tr><td>13. Empty return</td><td>COC is returned to nominated depot.</td><td>Stop detention clock, inspect condition, calculate any excess day or repair liability.</td></tr>
+<tr><td>14. Closure</td><td>Shipment and equipment cycle close.</td><td>Mark operationally complete, reconcile revenue/cost, make container available or plan repositioning.</td></tr></table>
+
+<div class="note validate"><b>Alternative SOC path.</b> Steps 5 and 6 disappear because the customer supplies the box. At the end, the carrier does not wait for return of its own empty asset, but SOC acceptance, tracking and documentation still matter.</div>
+</section>
+
+<section id="architecture">
+<h2>11. Suggested Application Modules and Relationships</h2>
+<div class="arch">
+<div class="box wide">Customer / Sales Channels: Portal · Mobile · API · EDI · Internal Booking Desk</div>
+<div class="box">Schedule &amp; Route</div><div class="box">Booking &amp; Documentation</div><div class="box">CRM &amp; Customer Contract</div>
+<div class="box">Slot &amp; Allocation</div><div class="box">Rate / Quote / Rating</div><div class="box">Credit &amp; Approval</div>
+<div class="box">Container Equipment</div><div class="box">Track &amp; Trace / Exceptions</div><div class="box">Depot / M&amp;R / Repositioning</div>
+<div class="box">Partner / SOC / COC</div><div class="box">Invoice &amp; Settlement</div><div class="box">Notifications &amp; Customer Service</div>
+<div class="box wide">Shared Platform: Master Data · Workflow · Rules Engine · Audit · Identity/Access · Integration/API · Document Store · Data Warehouse</div>
+<div class="box wide">External: ERP/Finance · Terminal · Depot · Trucking · Customs/PCS · Partner Carriers · AIS/IoT · FX Source · Tax/E-Invoice</div>
+</div>
+
+<h3>Recommended system boundaries</h3>
+<ul>
+<li><b>Operational system of record:</b> bookings, allocations, container assignments and event history.</li>
+<li><b>Commercial system of record:</b> contracts, rate versions, quote and pricing snapshot.</li>
+<li><b>Financial system of record:</b> general ledger, receivables, tax, payment and FX accounting in ERP, unless Samudera explicitly wants these functions in the new application.</li>
+<li><b>Analytical layer:</b> cross-module KPI model rather than reports independently calculated by every module.</li>
+</ul>
+</section>
+
+<section id="dashboards">
+<h2>12. Key KPIs and Executive Dashboards</h2>
+<div class="mock">
+<h3 style="color:white;margin-top:0">Executive Network &amp; Commercial Dashboard — Mock-up</h3>
+<div class="grid3">
+<div class="card"><div class="small" style="color:#bcd0e4">Slot utilization</div><div class="kpi">87%</div><div>Loaded TEU / usable TEU</div></div>
+<div class="card"><div class="small" style="color:#bcd0e4">Booking rollover</div><div class="kpi">3.8%</div><div>Rolled bookings / confirmed bookings</div></div>
+<div class="card"><div class="small" style="color:#bcd0e4">On-time milestone</div><div class="kpi">91%</div><div>Events within promise tolerance</div></div>
+<div class="card"><div class="small" style="color:#bcd0e4">Revenue per loaded TEU</div><div class="kpi">$—</div><div>By trade, service and customer</div></div>
+<div class="card"><div class="small" style="color:#bcd0e4">COC turnaround</div><div class="kpi">— days</div><div>Empty release to available again</div></div>
+<div class="card"><div class="small" style="color:#bcd0e4">Billing accuracy</div><div class="kpi">98.6%</div><div>Invoices without correction</div></div>
+</div>
+</div>
+
+<h3>KPI catalogue</h3>
+<table><tr><th>Executive question</th><th>Suggested KPIs</th></tr>
+<tr><td>Are we using vessel capacity profitably?</td><td>Usable capacity, booked/forecast/loaded TEU, utilization by leg, yield/revenue per TEU, contribution margin, allocation utilization</td></tr>
+<tr><td>Are customers receiving reliable service?</td><td>Booking confirmation time, rollover rate, schedule reliability, milestone completeness, ETA accuracy, exception-resolution time</td></tr>
+<tr><td>Are we controlling containers well?</td><td>Available stock by depot/type, shortage forecast, turnaround time, idle days, detention days, repair cycle, empty repositioning cost, lost units</td></tr>
+<tr><td>Is pricing governed?</td><td>Quote win rate, rate leakage, manual override rate, expired-rate use, contract utilization, margin by contract, surcharge recovery</td></tr>
+<tr><td>Are we billing correctly and quickly?</td><td>Invoice cycle time, auto-rating percentage, billing accuracy, dispute rate, unbilled shipments, DSO and FX exposure</td></tr></table>
+
+<div class="note validate"><b>Validate KPI definitions.</b> Agree numerator, denominator, event source, time zone, exclusion rules and responsible owner. “Slot utilization” can be misleading unless measured by voyage leg and usable—not merely nominal—capacity.</div>
+</section>
+
+<section id="glossary">
+<h2>13. Key Industry Terms</h2>
+<table><tr><th>Term</th><th>Simple meaning</th></tr>
+<tr><td>TEU</td><td>Twenty-foot equivalent unit; a standard way to express container capacity.</td></tr>
+<tr><td>FEU</td><td>Forty-foot equivalent unit; commonly equal to 2 TEU.</td></tr>
+<tr><td>Service</td><td>A recurring shipping route with an intended port rotation.</td></tr>
+<tr><td>Voyage</td><td>A specific vessel trip within a service.</td></tr>
+<tr><td>Port call</td><td>A vessel’s planned or actual visit to a port/terminal.</td></tr>
+<tr><td>Leg</td><td>One section of a route between two locations.</td></tr>
+<tr><td>Booking</td><td>A customer request and carrier confirmation to transport cargo.</td></tr>
+<tr><td>Bill of Lading</td><td>Transport document and cargo receipt with legal/commercial significance.</td></tr>
+<tr><td>Cut-off</td><td>Latest acceptable time for an activity, such as documentation, VGM or terminal gate-in.</td></tr>
+<tr><td>VGM</td><td>Verified gross mass of a packed container.</td></tr>
+<tr><td>Gate-in / gate-out</td><td>Container enters or leaves a terminal or depot.</td></tr>
+<tr><td>Rollover</td><td>A confirmed shipment is moved to a later sailing.</td></tr>
+<tr><td>Blank sailing</td><td>A scheduled sailing is cancelled or omitted.</td></tr>
+<tr><td>Transshipment</td><td>Container changes vessel at an intermediate port.</td></tr>
+<tr><td>Reefer</td><td>Refrigerated container requiring temperature control and usually electrical power.</td></tr>
+<tr><td>OOG</td><td>Out-of-gauge cargo extending beyond standard container dimensions.</td></tr>
+<tr><td>Demurrage</td><td>Commonly, charge for a container remaining in the terminal beyond free time.</td></tr>
+<tr><td>Detention</td><td>Commonly, charge for carrier equipment kept outside the terminal/depot beyond free time.</td></tr>
+<tr><td>Free time</td><td>Allowed period before time-based charges begin.</td></tr>
+<tr><td>SOC / COC</td><td>Shipper-owned / carrier-owned container.</td></tr>
+<tr><td>Slot agreement</td><td>Commercial arrangement to buy, sell or exchange vessel capacity.</td></tr>
+<tr><td>Tariff</td><td>Published or standard set of rates and charges.</td></tr>
+<tr><td>Spot rate</td><td>Price offered for a specific near-term shipment rather than a long-term contract.</td></tr>
+<tr><td>Prepaid / collect</td><td>Charge payable at origin / destination or by the designated payer.</td></tr>
+<tr><td>THC</td><td>Terminal handling charge.</td></tr>
+</table>
+</section>
+
+<section id="discovery">
+<h2>14. Questions That Build Credibility with the CIO</h2>
+<div class="grid">
+<div class="card"><h4>Business scope</h4><ul>
+<li>Are we building for domestic, regional feeder, international liner, agency or partner-carrier operations?</li>
+<li>Does Samudera operate vessels, purchase/sell slots, manage allocations for partners, or all of these?</li>
+<li>Which legal entities, countries, ports and currencies are in phase one?</li>
+</ul></div>
+<div class="card"><h4>Current systems</h4><ul>
+<li>Which system is authoritative for schedule, booking, container master, events, rates and invoice?</li>
+<li>Where are spreadsheets or manual approvals still critical?</li>
+<li>Which interfaces are real time, batch, email or manually keyed?</li>
+</ul></div>
+<div class="card"><h4>Commercial rules</h4><ul>
+<li>How is contract precedence decided when multiple rates match?</li>
+<li>Which date determines rate applicability and FX conversion?</li>
+<li>How are partner slot commitments and settlements calculated?</li>
+</ul></div>
+<div class="card"><h4>Operations and exceptions</h4><ul>
+<li>What are the top five causes of rollover, missing events, billing disputes and container shortage?</li>
+<li>Who can override capacity, rate, free time or depot assignment?</li>
+<li>What actions must be automated versus approved by a human?</li>
+</ul></div>
+<div class="card"><h4>Architecture and controls</h4><ul>
+<li>What uptime, latency, audit, retention, cybersecurity and data-residency requirements apply?</li>
+<li>Is DCSA-aligned data/API compatibility a target?</li>
+<li>What volume is expected for bookings, containers, events and API calls?</li>
+</ul></div>
+<div class="card"><h4>Success measures</h4><ul>
+<li>Which outcomes matter most: utilization, yield, service reliability, billing speed, equipment turnaround or customer visibility?</li>
+<li>What baseline values exist today?</li>
+<li>Who owns each KPI and signs off its definition?</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<h2>15. Confirmed Concepts versus Discovery Assumptions</h2>
+<table><tr><th>Confirmed, broadly accepted concept</th><th>Must be validated with PT Samudera Indonesia</th></tr>
+<tr><td>Bookings consume capacity across voyage legs; schedule information may be planned, estimated and actual.</td><td>Exact capacity unit, allocation hierarchy, overbooking policy and partner-agreement model.</td></tr>
+<tr><td>Tracking uses milestones/events from multiple parties and should preserve event source and history.</td><td>Authoritative event sources, event names, latency targets, correction process and customer-visible milestones.</td></tr>
+<tr><td>SOC and COC create different equipment responsibilities.</td><td>Acceptance documents, ownership model, SOC fees, COC free-time rules, depot/M&amp;R processes.</td></tr>
+<tr><td>Rates require scope, validity, formula, currency, version and audit trail.</td><td>Charge catalogue, precedence, taxes, surcharges, approval matrix and invoice-rating triggers.</td></tr>
+<tr><td>Multi-currency requires original amounts and governed exchange rates.</td><td>FX source, conversion date, negotiated-rate policy, rounding and ERP accounting treatment.</td></tr>
+<tr><td>Contracts commonly combine price, scope and service/volume conditions.</td><td>Contract template, commitment measurement, affiliate use, amendment and retrospective pricing rules.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>16. Recommended First-Meeting Positioning</h2>
+<p>Do not claim that the application is merely a “container tracker” or “rate database.” Position it as an integrated control system connecting <b>commercial promise, operational capacity, equipment custody, shipment events and financial outcome</b>.</p>
+<div class="note confirmed">
+<b>Credible statement to use:</b><br>
+“We understand that a booking is not complete when it is entered. It must be checked against capacity on every voyage leg, matched to the correct SOC or COC process, monitored through reliable operational events, rated using a traceable contract version and finally reconciled through invoicing and equipment return. Our first task is to validate how Samudera applies those rules today and identify the authoritative systems and exception owners.”
+</div>
+</section>
+
+<section>
+<h2>Sources and Standards Used</h2>
+<p class="source">This primer uses public industry concepts from the Digital Container Shipping Association (DCSA), including Booking, Commercial Schedules, Operational Vessel Schedules and Track &amp; Trace standards, plus UN Trade and Development (UNCTAD) explanations of freight-market volatility and demurrage/detention. It intentionally avoids presenting example prices, exchange rates or Samudera-specific workflows as confirmed facts.</p>
+<ul class="source">
+<li>DCSA: Booking Standard and implementation guidance.</li>
+<li>DCSA: Commercial Schedules and Operational Vessel Schedules.</li>
+<li>DCSA: Track &amp; Trace standard and IoT event standards.</li>
+<li>UNCTAD: Demurrage and detention explanation; Review of Maritime Transport.</li>
+</ul>
+<p class="small">Prepared as an executive learning guide. It is not legal advice, a shipping contract, accounting policy or final system specification.</p>
+</section>
+
+</main>
+</body>
+</html>
